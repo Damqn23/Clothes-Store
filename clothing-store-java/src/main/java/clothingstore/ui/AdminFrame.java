@@ -66,7 +66,7 @@ public class AdminFrame extends JFrame {
         JPanel bottomPanel = new JPanel(new BorderLayout(5, 5));
         bottomPanel.setBorder(BorderFactory.createEmptyBorder(8, 10, 10, 10));
 
-        JPanel formPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 4));
+        JPanel formPanel = new JPanel(new GridLayout(0, 4, 8, 6));
         formPanel.add(new JLabel("Име:")); formPanel.add(nameField);
         formPanel.add(new JLabel("Категория:")); formPanel.add(categoryField);
         formPanel.add(new JLabel("Размер:")); formPanel.add(sizeField);
