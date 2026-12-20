@@ -59,6 +59,8 @@ public class AdminFrame extends JFrame {
         };
         table = new JTable(tableModel);
         table.setRowHeight(25);
+        table.setSelectionBackground(new Color(220, 234, 248));
+        table.setSelectionForeground(new Color(44, 62, 80));
         add(new JScrollPane(table), BorderLayout.CENTER);
 
         JPanel bottomPanel = new JPanel(new BorderLayout(5, 5));
@@ -78,6 +80,13 @@ public class AdminFrame extends JFrame {
         JButton updateBtn = new JButton("Обнови");
         JButton deleteBtn = new JButton("Изтрий");
         JButton exportBtn = new JButton("Експорт в CSV (SwingWorker)");
+
+        addBtn.setBackground(new Color(32, 128, 72));
+        addBtn.setForeground(Color.WHITE);
+        updateBtn.setBackground(new Color(36, 99, 160));
+        updateBtn.setForeground(Color.WHITE);
+        deleteBtn.setBackground(new Color(176, 49, 49));
+        deleteBtn.setForeground(Color.WHITE);
 
         progressBar.setStringPainted(true);
         progressBar.setPreferredSize(new Dimension(220, 24));

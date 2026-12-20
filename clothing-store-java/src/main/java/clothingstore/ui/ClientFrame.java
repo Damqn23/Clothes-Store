@@ -31,7 +31,7 @@ public class ClientFrame extends JFrame {
         setLayout(new BorderLayout(10, 10));
 
         JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
-        topPanel.setBackground(new Color(46, 134, 171));
+        topPanel.setBackground(new Color(36, 99, 160));
 
         JLabel searchLabel = new JLabel("Търси (име/категория):");
         searchLabel.setForeground(Color.WHITE);
@@ -53,6 +53,8 @@ public class ClientFrame extends JFrame {
         };
         table = new JTable(tableModel);
         table.setRowHeight(26);
+        table.setSelectionBackground(new Color(220, 234, 248));
+        table.setSelectionForeground(new Color(44, 62, 80));
         add(new JScrollPane(table), BorderLayout.CENTER);
 
         JPanel rightPanel = new JPanel(new BorderLayout(10, 10));
@@ -64,8 +66,8 @@ public class ClientFrame extends JFrame {
         imageLabel.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
 
         JButton orderBtn = new JButton("Поръчай избрания");
-        orderBtn.setBackground(new Color(39, 174, 96));
-        orderBtn.setForeground(Color.BLACK);
+        orderBtn.setBackground(new Color(32, 128, 72));
+        orderBtn.setForeground(Color.WHITE);
         orderBtn.setFocusPainted(false);
 
         JPanel southRight = new JPanel(new BorderLayout(5, 10));
