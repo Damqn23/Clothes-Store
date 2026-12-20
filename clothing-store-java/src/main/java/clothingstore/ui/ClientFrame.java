@@ -107,11 +107,17 @@ public class ClientFrame extends JFrame {
                     String.format("%.2f", item.getPrice()), item.getStock()
             });
         }
+        updatePreview();
     }
 
     private void updatePreview() {
         int row = table.getSelectedRow();
-        if (row < 0 || row >= currentItems.size()) return;
+        if (row < 0 || row >= currentItems.size()) {
+            imageLabel.setIcon(null);
+            imageLabel.setText("Изберете артикул");
+            detailsLabel.setText(" ");
+            return;
+        }
 
         ClothingItem item = currentItems.get(row);
         detailsLabel.setText("<html><center><b>" + item.getName() + "</b><br>"
