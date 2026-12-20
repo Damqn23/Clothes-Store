@@ -163,14 +163,27 @@ public class AdminFrame extends JFrame {
     }
 
     private ClothingItem readItemFromForm(int id) {
+        if (nameField.getText().trim().isEmpty() || categoryField.getText().trim().isEmpty()
+                || sizeField.getText().trim().isEmpty() || colorField.getText().trim().isEmpty()
+                || imageField.getText().trim().isEmpty()) {
+            throw new IllegalArgumentException("Попълнете всички полета.");
+        }
+
+        double price = Double.parseDouble(priceField.getText().trim());
+        int stock = Integer.parseInt(stockField.getText().trim());
+
+        if (!Double.isFinite(price) || price < 0 || stock < 0) {
+            throw new IllegalArgumentException("Цената и наличността трябва да са нула или повече.");
+        }
+
         return new ClothingItem(
                 id,
                 nameField.getText().trim(),
                 categoryField.getText().trim(),
                 sizeField.getText().trim(),
                 colorField.getText().trim(),
-                Double.parseDouble(priceField.getText().trim()),
-                Integer.parseInt(stockField.getText().trim()),
+                price,
+                stock,
                 imageField.getText().trim()
         );
     }
