@@ -38,11 +38,16 @@ public class LoginFrame extends JFrame {
         });
 
         adminBtn.addActionListener(e -> {
-            String pass = JOptionPane.showInputDialog(this, "Въведете администраторска парола:", "Админ вход", JOptionPane.QUESTION_MESSAGE);
+            JPasswordField passwordField = new JPasswordField();
+            int result = JOptionPane.showConfirmDialog(this,
+                    new Object[]{"Въведете администраторска парола:", passwordField},
+                    "Админ вход", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+            if (result != JOptionPane.OK_OPTION) return;
+            String pass = new String(passwordField.getPassword());
             if ("admin123".equals(pass)) {
                 new AdminFrame().setVisible(true);
                 dispose();
-            } else if (pass != null) {
+            } else {
                 JOptionPane.showMessageDialog(this, "Грешна парола!", "Грешка", JOptionPane.ERROR_MESSAGE);
             }
         });
