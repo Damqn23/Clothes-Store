@@ -6,12 +6,13 @@ import clothingstore.repository.ClothingRepository;
 import clothingstore.repository.OrderRepository;
 
 import java.sql.Connection;
+import java.sql.SQLException;
 
 public class OrderService {
     private final ClothingRepository clothingRepository = new ClothingRepository();
     private final OrderRepository orderRepository = new OrderRepository();
 
-    public double placeOrder(String customerName, int productId, int quantity) throws Exception {
+    public double placeOrder(String customerName, int productId, int quantity) throws SQLException {
         if (customerName == null || customerName.trim().isEmpty()) {
             throw new IllegalArgumentException("Въведете име на клиент.");
         }
@@ -24,16 +25,16 @@ public class OrderService {
             try {
                 clothingRepository.decreaseStock(connection, productId, quantity);
                 ClothingItem item = clothingRepository.findById(connection, productId);
-                double total = quantity * item.getPrice();
-                if (!Double.isFinite(total) || total < 0) {
+                double totalPrice = quantity * item.getPrice();
+                if (!Double.isFinite(totalPrice) || totalPrice < 0) {
                     throw new IllegalStateException("Невалидна цена на артикула.");
                 }
-                orderRepository.createOrder(connection, customerName.trim(), productId, quantity, total);
+                orderRepository.createOrder(connection, customerName.trim(), productId, quantity, totalPrice);
                 connection.commit();
-                return total;
-            } catch (Exception ex) {
+                return totalPrice;
+            } catch (Exception exception) {
                 connection.rollback();
-                throw ex;
+                throw exception;
             }
         }
     }
