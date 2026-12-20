@@ -5,12 +5,15 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Properties;
 
 public class DatabaseManager {
     private static final String DATABASE_URL = "jdbc:sqlite:store.db";
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(DATABASE_URL);
+        Properties properties = new Properties();
+        properties.setProperty("foreign_keys", "true");
+        return DriverManager.getConnection(DATABASE_URL, properties);
     }
 
     public static void initializeDatabase() {

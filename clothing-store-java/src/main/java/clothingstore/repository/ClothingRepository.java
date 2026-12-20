@@ -120,7 +120,7 @@ public class ClothingRepository {
             statement.setInt(1, id);
             statement.executeUpdate();
         } catch (SQLException exception) {
-            throw new RuntimeException("Грешка при изтриване на артикул", exception);
+            throw new RuntimeException("Неуспешно изтриване. Проверете дали артикулът има записани поръчки.", exception);
         }
     }
 

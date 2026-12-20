@@ -166,8 +166,12 @@ public class AdminFrame extends JFrame {
         }
         int confirm = JOptionPane.showConfirmDialog(this, "Сигурни ли сте?", "Потвърждение", JOptionPane.YES_NO_OPTION);
         if (confirm == JOptionPane.YES_OPTION) {
-            repo.deleteById(selectedId);
-            refreshTable();
+            try {
+                repo.deleteById(selectedId);
+                refreshTable();
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Грешка", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }
 
