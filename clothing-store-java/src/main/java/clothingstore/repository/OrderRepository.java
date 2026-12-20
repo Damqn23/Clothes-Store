@@ -14,15 +14,15 @@ public class OrderRepository {
             INSERT INTO orders (customer_name, product_id, quantity, total_price, created_at)
             VALUES (?, ?, ?, ?, ?)
             """;
-        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+        String createdAt = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
 
-        try (PreparedStatement ps = connection.prepareStatement(sql)) {
-            ps.setString(1, customerName);
-            ps.setInt(2, productId);
-            ps.setInt(3, quantity);
-            ps.setDouble(4, totalPrice);
-            ps.setString(5, timestamp);
-            ps.executeUpdate();
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, customerName);
+            statement.setInt(2, productId);
+            statement.setInt(3, quantity);
+            statement.setDouble(4, totalPrice);
+            statement.setString(5, createdAt);
+            statement.executeUpdate();
         }
     }
 }
