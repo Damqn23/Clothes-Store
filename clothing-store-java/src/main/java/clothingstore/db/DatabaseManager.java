@@ -2,18 +2,19 @@ package clothingstore.db;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 public class DatabaseManager {
-    private static final String URL = "jdbc:sqlite:store.db";
+    private static final String DATABASE_URL = "jdbc:sqlite:store.db";
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL);
+        return DriverManager.getConnection(DATABASE_URL);
     }
 
     public static void initializeDatabase() {
-        String createProducts = """
+        String createProductsTableSql = """
             CREATE TABLE IF NOT EXISTS products (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT NOT NULL,
@@ -26,7 +27,7 @@ public class DatabaseManager {
             );
             """;
 
-        String createOrders = """
+        String createOrdersTableSql = """
             CREATE TABLE IF NOT EXISTS orders (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 customer_name TEXT NOT NULL,
@@ -38,22 +39,33 @@ public class DatabaseManager {
             );
             """;
 
-        try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
-            stmt.execute(createProducts);
-            stmt.execute(createOrders);
+        String insertSampleProductsSql = """
+            INSERT INTO products (name, category, size, color, price, stock, image_path) VALUES
+            ('Худи Oversized', 'Горнища', 'L', 'Черен', 45.00, 12, '/images/hoodie.png'),
+            ('Дънки Slim Fit', 'Панталони', 'M', 'Тъмносин', 62.50, 8, '/images/jeans.png'),
+            ('Зимно яке Puffer', 'Якета', 'XL', 'Маслинен', 110.00, 5, '/images/jacket.png'),
+            ('Тениска Heavy Cotton', 'Тениски', 'M', 'Бял', 24.00, 20, '/images/shirt.png');
+            """;
 
-            var rs = stmt.executeQuery("SELECT COUNT(*) AS cnt FROM products");
-            if (rs.next() && rs.getInt("cnt") == 0) {
-                stmt.executeUpdate("""
-                    INSERT INTO products (name, category, size, color, price, stock, image_path) VALUES
-                    ('Худи Oversized', 'Горнища', 'L', 'Черен', 45.00, 12, '/images/hoodie.png'),
-                    ('Дънки Slim Fit', 'Панталони', 'M', 'Тъмносин', 62.50, 8, '/images/jeans.png'),
-                    ('Зимно яке Puffer', 'Якета', 'XL', 'Маслинен', 110.00, 5, '/images/jacket.png'),
-                    ('Тениска Heavy Cotton', 'Тениски', 'M', 'Бял', 24.00, 20, '/images/shirt.png');
-                    """);
+        String countProductsSql = "SELECT COUNT(*) AS product_count FROM products";
+
+        try (Connection connection = getConnection()) {
+            try (PreparedStatement createProductsStatement = connection.prepareStatement(createProductsTableSql)) {
+                createProductsStatement.executeUpdate();
             }
-        } catch (SQLException e) {
-            throw new RuntimeException("Грешка при инициализация на базата: " + e.getMessage(), e);
+            try (PreparedStatement createOrdersStatement = connection.prepareStatement(createOrdersTableSql)) {
+                createOrdersStatement.executeUpdate();
+            }
+            try (PreparedStatement countProductsStatement = connection.prepareStatement(countProductsSql);
+                 ResultSet resultSet = countProductsStatement.executeQuery()) {
+                if (resultSet.next() && resultSet.getInt("product_count") == 0) {
+                    try (PreparedStatement insertProductsStatement = connection.prepareStatement(insertSampleProductsSql)) {
+                        insertProductsStatement.executeUpdate();
+                    }
+                }
+            }
+        } catch (SQLException exception) {
+            throw new RuntimeException("Грешка при инициализация на базата: " + exception.getMessage(), exception);
         }
     }
 }
