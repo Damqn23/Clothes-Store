@@ -2,7 +2,7 @@ package clothingstore.ui;
 
 import clothingstore.model.ClothingItem;
 import clothingstore.repository.ClothingRepository;
-import clothingstore.repository.OrderRepository;
+import clothingstore.service.OrderService;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -13,7 +13,7 @@ import java.util.List;
 
 public class ClientFrame extends JFrame {
     private final ClothingRepository clothingRepo = new ClothingRepository();
-    private final OrderRepository orderRepo = new OrderRepository();
+    private final OrderService orderService = new OrderService();
 
     private final DefaultTableModel tableModel;
     private final JTable table;
@@ -144,13 +144,7 @@ public class ClientFrame extends JFrame {
 
         try {
             int qty = Integer.parseInt(qtyText.trim());
-            if (qty <= 0 || qty > item.getStock()) {
-                JOptionPane.showMessageDialog(this, "Невалидно количество!");
-                return;
-            }
-            double total = qty * item.getPrice();
-            clothingRepo.decreaseStock(item.getId(), qty);
-            orderRepo.createOrder(customer.trim(), item.getId(), qty, total);
+            double total = orderService.placeOrder(customer, item.getId(), qty);
 
             JOptionPane.showMessageDialog(this, String.format("Поръчката е приета! Обща сума: %.2f €", total));
             loadItems(clothingRepo.findAll());

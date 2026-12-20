@@ -85,19 +85,31 @@ public class ClothingRepository {
         }
     }
 
-    public void decreaseStock(int productId, int quantity) {
+    public void decreaseStock(Connection connection, int productId, int quantity) throws SQLException {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Количеството трябва да е положително.");
+        }
         String sql = "UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?";
-        try (Connection conn = DatabaseManager.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setInt(1, quantity);
             ps.setInt(2, productId);
             ps.setInt(3, quantity);
-            int updated = ps.executeUpdate();
-            if (updated == 0) {
-                throw new IllegalStateException("Недостатъчна наличност за артикул #" + productId);
+            if (ps.executeUpdate() == 0) {
+                throw new IllegalStateException("Артикулът липсва или няма достатъчна наличност: #" + productId);
             }
-        } catch (SQLException e) {
-            throw new RuntimeException("Грешка при намаляване на наличността", e);
+        }
+    }
+
+    public ClothingItem findById(Connection connection, int productId) throws SQLException {
+        String sql = "SELECT * FROM products WHERE id = ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setInt(1, productId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new IllegalStateException("Артикулът не съществува: #" + productId);
+                }
+                return mapRow(rs);
+            }
         }
     }
 
