@@ -1,6 +1,6 @@
-package com.store.repository;
+package clothingstore.repository;
 
-import com.store.db.DatabaseManager;
+import clothingstore.db.DatabaseManager;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

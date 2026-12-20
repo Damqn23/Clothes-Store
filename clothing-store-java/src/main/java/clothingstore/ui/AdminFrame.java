@@ -1,8 +1,8 @@
-package com.store.ui;
+package clothingstore.ui;
 
-import com.store.model.ClothingItem;
-import com.store.repository.ClothingRepository;
-import com.store.service.CsvService;
+import clothingstore.model.ClothingItem;
+import clothingstore.repository.ClothingRepository;
+import clothingstore.service.CsvService;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;

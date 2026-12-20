@@ -1,7 +1,7 @@
-package com.store;
+package clothingstore;
 
-import com.store.db.DatabaseManager;
-import com.store.ui.LoginFrame;
+import clothingstore.db.DatabaseManager;
+import clothingstore.ui.LoginFrame;
 
 import javax.swing.*;
 

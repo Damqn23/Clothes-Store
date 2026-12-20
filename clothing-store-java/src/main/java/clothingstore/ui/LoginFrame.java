@@ -1,4 +1,4 @@
-package com.store.ui;
+package clothingstore.ui;
 
 import javax.swing.*;
 import java.awt.*;

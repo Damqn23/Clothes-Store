@@ -1,4 +1,4 @@
-package com.store.db;
+package clothingstore.db;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

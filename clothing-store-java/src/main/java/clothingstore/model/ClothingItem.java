@@ -1,4 +1,4 @@
-package com.store.model;
+package clothingstore.model;
 
 public class ClothingItem {
     private int id;

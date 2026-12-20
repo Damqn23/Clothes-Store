@@ -1,7 +1,7 @@
-package com.store.repository;
+package clothingstore.repository;
 
-import com.store.db.DatabaseManager;
-import com.store.model.ClothingItem;
+import clothingstore.db.DatabaseManager;
+import clothingstore.model.ClothingItem;
 
 import java.sql.*;
 import java.util.ArrayList;

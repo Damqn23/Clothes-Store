@@ -1,6 +1,6 @@
-package com.store.service;
+package clothingstore.service;
 
-import com.store.model.ClothingItem;
+import clothingstore.model.ClothingItem;
 
 import java.io.BufferedWriter;
 import java.io.File;
